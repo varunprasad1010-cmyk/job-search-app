@@ -1,4 +1,3 @@
-require('node:dns/promises').setServers(['8.8.8.8', '1.1.1.1']);
 const express = require('express');
 const cors = require('cors');
 const axios = require('axios');
@@ -11,11 +10,12 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// 1. MongoDB Connect
-mongoose.connect(process.env.MONGO_URI)
+mongoose.connect(process.env.MONGO_URI, {
+  autoSelectFamily: false
+})
   .then(() => console.log('✅ MongoDB Connected'))
   .catch(err => console.log('❌ MongoDB Error:', err.message));
-
+  
 // 2. User Model
 const User = mongoose.model('User', new mongoose.Schema({
   name: String,
@@ -104,7 +104,7 @@ app.get('/api/jobs/saved', auth, async (req, res) => {
 });
 
 // Start
-const PORT = 5000;
+const PORT = process.env.PORT || 5000;
 app.listen(PORT, '0.0.0.0', () => {
-  console.log(`🚀 Backend running on http://192.168.1.37:${PORT}`);
+  console.log(`🚀 Backend running on port ${PORT}`);
 });
