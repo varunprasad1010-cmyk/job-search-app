@@ -11,11 +11,12 @@ app.use(cors());
 app.use(express.json());
 
 mongoose.connect(process.env.MONGO_URI, {
-  autoSelectFamily: false
+  autoSelectFamily: false,
+  serverSelectionTimeoutMS: 5000
 })
-  .then(() => console.log('✅ MongoDB Connected'))
-  .catch(err => console.log('❌ MongoDB Error:', err.message));
-  
+.then(() => console.log('✅ MongoDB Connected'))
+.catch(err => console.log('❌ MongoDB Error:', err.message));
+
 // 2. User Model
 const User = mongoose.model('User', new mongoose.Schema({
   name: String,
