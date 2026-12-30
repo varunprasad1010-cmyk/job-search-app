@@ -89,7 +89,7 @@ export default function App() {
   return (
     <div style={s.page}>
       <div style={s.container}>
-        {/* Header with gradient */}
+        {/* Header */}
         <div style={s.header}>
           <h1 style={s.logo}>💼 Job Search</h1>
           <div>
@@ -125,7 +125,7 @@ export default function App() {
               style={s.input}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search jobs (developer, designer, manager...)"
+              placeholder="Search jobs..."
             />
             <button style={s.searchBtn} onClick={fetchJobs}>Search</button>
           </div>
@@ -135,11 +135,11 @@ export default function App() {
         {loading && (
           <div style={s.loadingBox}>
             <div style={s.spinner}></div>
-            <p style={s.loadingText}>⏳ Server is waking up... First load takes 30–50 seconds</p>
+            <p style={s.loadingText}>⏳ Server waking up... first load takes 30–50 seconds</p>
           </div>
         )}
 
-        {/* Jobs list */}
+        {/* Jobs */}
         {!loading && view === 'jobs' && (
           <div>
             {jobs.map((job, i) => (
@@ -193,7 +193,7 @@ export default function App() {
       {showAuth && (
         <div style={s.overlay}>
           <div style={s.modal}>
-            <h2 style={{ marginTop: 0, textAlign: 'center' }}>
+            <h2 style={{ marginTop: 0, textAlign: 'center', color: '#4c1d95' }}>
               {isSignup ? 'Create Account' : 'Welcome Back'}
             </h2>
             {isSignup && (
@@ -216,17 +216,17 @@ export default function App() {
 const styles = {
   page: {
     minHeight: '100vh',
-    background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+    background: 'linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%)',
     fontFamily: 'Arial, sans-serif',
     padding: 20,
   },
   container: {
     maxWidth: 900,
     margin: '0 auto',
-    background: '#fff',
+    background: 'linear-gradient(135deg, #a855f7 0%, #ec4899 100%)',
     borderRadius: 20,
     padding: 30,
-    boxShadow: '0 20px 60px rgba(0,0,0,0.2)',
+    boxShadow: '0 20px 60px rgba(0,0,0,0.3)',
   },
   header: {
     display: 'flex',
@@ -234,19 +234,18 @@ const styles = {
     alignItems: 'center',
     marginBottom: 20,
     paddingBottom: 20,
-    borderBottom: '2px solid #f0f0f0',
+    borderBottom: '2px solid rgba(255,255,255,0.3)',
   },
   logo: {
     fontSize: 32,
     fontWeight: 'bold',
-    background: 'linear-gradient(90deg, #667eea, #764ba2)',
-    WebkitBackgroundClip: 'text',
-    WebkitTextFillColor: 'transparent',
+    color: '#fff',
     margin: 0,
+    textShadow: '0 2px 10px rgba(0,0,0,0.3)',
   },
   loginBtn: {
-    background: 'linear-gradient(135deg, #667eea, #764ba2)',
-    color: '#fff',
+    background: '#fff',
+    color: '#764ba2',
     border: 'none',
     padding: '10px 20px',
     borderRadius: 10,
@@ -255,7 +254,7 @@ const styles = {
     fontWeight: 'bold',
   },
   logoutBtn: {
-    background: '#6b7280',
+    background: '#1f2937',
     color: '#fff',
     border: 'none',
     padding: '10px 20px',
@@ -269,18 +268,18 @@ const styles = {
     marginBottom: 20,
   },
   tab: {
-    background: '#f3f4f6',
+    background: 'rgba(255,255,255,0.25)',
     border: 'none',
     padding: '10px 18px',
     borderRadius: 10,
     cursor: 'pointer',
     fontSize: 15,
-    color: '#374151',
+    color: '#fff',
     fontWeight: '600',
   },
   tabActive: {
-    background: 'linear-gradient(135deg, #667eea, #764ba2)',
-    color: '#fff',
+    background: '#fff',
+    color: '#764ba2',
     border: 'none',
     padding: '10px 18px',
     borderRadius: 10,
@@ -298,11 +297,11 @@ const styles = {
     padding: 14,
     fontSize: 16,
     borderRadius: 12,
-    border: '2px solid #e5e7eb',
+    border: 'none',
     outline: 'none',
   },
   searchBtn: {
-    background: 'linear-gradient(135deg, #667eea, #764ba2)',
+    background: '#1f2937',
     color: '#fff',
     border: 'none',
     padding: '12px 28px',
@@ -318,39 +317,39 @@ const styles = {
   spinner: {
     width: 50,
     height: 50,
-    border: '5px solid #e5e7eb',
-    borderTop: '5px solid #667eea',
+    border: '5px solid rgba(255,255,255,0.3)',
+    borderTop: '5px solid #fff',
     borderRadius: '50%',
     margin: '0 auto 15px',
     animation: 'spin 1s linear infinite',
   },
   loadingText: {
-    color: '#6b7280',
+    color: '#fff',
     fontSize: 15,
   },
   card: {
-    background: 'linear-gradient(135deg, #f9fafb, #ffffff)',
+    background: 'rgba(255,255,255,0.95)',
     padding: 22,
     marginBottom: 15,
     borderRadius: 16,
-    boxShadow: '0 4px 20px rgba(102,126,234,0.1)',
-    border: '1px solid #eef2ff',
+    boxShadow: '0 4px 20px rgba(0,0,0,0.15)',
+    border: '1px solid rgba(255,255,255,0.5)',
   },
   jobTitle: {
     margin: '0 0 10px',
-    color: '#1f2937',
+    color: '#4c1d95',
     fontSize: 22,
     fontWeight: 'bold',
   },
   company: {
-    color: '#667eea',
+    color: '#9333ea',
     fontWeight: 'bold',
     margin: '5px 0',
     fontSize: 15,
   },
   text: {
     margin: '4px 0',
-    color: '#4b5563',
+    color: '#374151',
     fontSize: 14,
   },
   desc: {
@@ -365,7 +364,7 @@ const styles = {
     marginTop: 18,
   },
   applyBtn: {
-    background: 'linear-gradient(135deg, #2563eb, #1e40af)',
+    background: 'linear-gradient(135deg, #3b82f6, #1d4ed8)',
     color: '#fff',
     padding: '10px 20px',
     borderRadius: 10,
@@ -395,7 +394,7 @@ const styles = {
   },
   empty: {
     textAlign: 'center',
-    color: '#6b7280',
+    color: '#fff',
     fontSize: 16,
     padding: 40,
   },
@@ -409,7 +408,7 @@ const styles = {
     zIndex: 100,
   },
   modal: {
-    background: '#fff',
+    background: 'linear-gradient(135deg, #f3e8ff, #fce7f3)',
     padding: 35,
     borderRadius: 20,
     width: 340,
@@ -420,14 +419,14 @@ const styles = {
     padding: 12,
     marginBottom: 12,
     borderRadius: 10,
-    border: '2px solid #e5e7eb',
+    border: '2px solid #d8b4fe',
     boxSizing: 'border-box',
     fontSize: 15,
     outline: 'none',
   },
   primaryBtn: {
     width: '100%',
-    background: 'linear-gradient(135deg, #667eea, #764ba2)',
+    background: 'linear-gradient(135deg, #9333ea, #ec4899)',
     color: '#fff',
     border: 'none',
     padding: 14,
@@ -438,7 +437,7 @@ const styles = {
   },
   switchText: {
     textAlign: 'center',
-    color: '#667eea',
+    color: '#9333ea',
     cursor: 'pointer',
     marginTop: 15,
     fontSize: 14,
@@ -449,7 +448,7 @@ const styles = {
     padding: 10,
     marginTop: 10,
     borderRadius: 10,
-    border: '2px solid #e5e7eb',
+    border: '2px solid #d8b4fe',
     background: '#fff',
     cursor: 'pointer',
     fontSize: 14,
